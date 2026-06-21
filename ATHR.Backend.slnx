@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ATHR.API/ATHR.API.csproj" />
+  <Project Path="ATHR.Application/ATHR.Application.csproj" />
+  <Project Path="ATHR.Domain/ATHR.Domain.csproj" />
+  <Project Path="ATHR.Infrastructure/ATHR.Infrastructure.csproj" />
+</Solution>

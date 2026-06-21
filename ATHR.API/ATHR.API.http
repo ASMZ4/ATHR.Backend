@@ -1,0 +1,63 @@
+@Host = http://localhost:5190
+
+### 1. Login as Admin
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@athr.com",
+  "password": "Admin@123"
+}
+
+### 2. Add a new perfume (Replace YOUR_TOKEN_HERE with the Admin token)
+POST {{Host}}/api/products
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW5AYXRoci5jb20iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjBiZTNmNGJkLTRmMzUtNGJjNS1iMzQ2LWNmYzA5ZTg1YTNmMCIsImp0aSI6IjkwY2QzMzZlLWQxNTQtNDBhMC1hODgzLTFhYWY4NWM3MDA1NyIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluIiwiZXhwIjoxNzgxOTkxMDYxLCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwOi8vbG9jYWxob3N0OjUwMDAifQ.waHPwhAZAfqrkXGjQ4qkAqAQRQdb7N--p-gDOSo719U
+
+{
+  "name": "Desert Sand",
+  "brand": "ATHR",
+  "price": 300,
+  "description": "Woody notes and dry amber",
+  "imageUrl": "https://example.com/desert-sand.jpg",
+  "stockQuantity": 50
+}
+
+### 3. Get all perfumes
+GET {{Host}}/api/products
+
+### 4. Register a new customer
+POST {{Host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Ahmed Mohamed",
+  "email": "ahmed@example.com",
+  "password": "Password@123",
+  "address": "Tanta, Egypt"
+}
+
+### 5. Login as Customer
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ahmed@example.com",
+  "password": "Password@123"
+}
+
+### 6. Place an order (Replace YOUR_CUSTOMER_TOKEN_HERE)
+POST {{Host}}/api/orders/place-order
+Content-Type: application/json
+Authorization: Bearer YOUR_CUSTOMER_TOKEN_HERE
+
+{
+  "customerId": "PUT_USER_ID_HERE_FROM_DATABASE",
+  "totalAmount": 600,
+  "cartItems": [
+    {
+      "perfumeId": 1,
+      "quantity": 2
+    }
+  ]
+}
